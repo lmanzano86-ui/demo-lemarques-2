@@ -58,7 +58,10 @@ html[data-tema="claro"] .etq-claro{color:var(--dorado-claro)}
 html[data-tema="claro"] .switch::after{transform:translateX(28px)}
 .tema-nota{text-align:center;font-size:11.5px;letter-spacing:1.5px;color:var(--texto-suave);margin-top:10px}
 /* héroe — el dueño, figura principal */
-.hero{text-align:center;padding:50px 24px 54px;background:var(--hero-fondo)}
+.hero{position:relative;overflow:hidden;text-align:center;padding:50px 24px 54px;background:var(--hero-fondo)}
+.hero>*{position:relative;z-index:1}
+.hero>.fondo-silueta{position:absolute;z-index:0;top:50%;right:-52px;height:112%;width:auto;max-width:none;transform:translateY(-50%);pointer-events:none;opacity:.2}
+html[data-tema="claro"] .hero>.fondo-silueta{opacity:.13}
 .retrato{width:250px;height:320px;object-fit:cover;object-position:50% 40%;margin:0 auto;border-radius:125px 125px 14px 14px;border:2px solid var(--dorado);box-shadow:0 0 0 8px var(--retrato-fondo),var(--sombra-retrato)}
 .hero .script{font-size:44px;color:var(--dorado-claro);line-height:1.3;margin-top:36px}
 .hero h1{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:31px;color:var(--texto);margin:12px 0 4px;letter-spacing:.5px}
@@ -101,7 +104,6 @@ h2.titulo{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:32px;
 .redes a{border:1px solid var(--dorado);color:var(--dorado-claro);text-decoration:none;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:11px 18px}
 /* banner */
 .banner{background:var(--banner-fondo);text-align:center;padding:64px 26px;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
-.banner .arte{width:210px;height:300px;object-fit:cover;object-position:50% 20%;margin:0 auto 28px;border:1px solid var(--dorado);display:block}
 .banner .script{font-size:40px;color:var(--dorado-claro);line-height:1.35}
 .banner p{color:var(--texto-suave);font-size:15px;max-width:420px;margin:16px auto 0}
 .banner .btn{max-width:320px;margin:28px auto 0}
@@ -156,6 +158,7 @@ footer .demo-tag{display:inline-block;margin-top:14px;border:1px dashed var(--do
 </header>
 
 <div class="hero">
+  <img class="fondo-silueta" src="imgs/silueta-fondo.png" alt="" aria-hidden="true">
   <img class="retrato" src="imgs/logo-marmol.jpg" alt="Logo dorado de Le Marqués Hair &amp; Beauty en su pared de mármol">
   <div class="script" data-es="Tu momento de brillar" data-en="Your moment to shine">Tu momento de brillar</div>
   <h1 data-es="comienza aquí" data-en="starts here">comienza aquí</h1>
@@ -214,7 +217,6 @@ footer .demo-tag{display:inline-block;margin-top:14px;border:1px dashed var(--do
 </section>
 
 <div class="banner">
-  <img class="arte" src="imgs/silueta-dorada.jpg" alt="Mujer dorada de la vidriera de Le Marqués, renderizada en oro">
   <div class="script" data-es="La elegancia es una actitud" data-en="Elegance is an attitude">La elegancia es una actitud</div>
   <p data-es="Reserva en línea en menos de un minuto y asegura tu momento." data-en="Book online in under a minute and secure your moment.">Reserva en línea en menos de un minuto y asegura tu momento.</p>
   <a class="btn btn-oro" href="citas.html" data-es="Reservar mi cita" data-en="Book my appointment">Reservar mi cita</a>
