@@ -41,7 +41,8 @@ a{color:inherit}
 .topbar a{text-decoration:none}
 /* cabecera */
 header{background:var(--cabecera);text-align:center;padding:30px 16px 26px}
-.logo-original{width:290px;max-width:82%;margin:0 auto 4px}
+.logo-original{width:290px;max-width:82%;margin:0 auto 4px;filter:drop-shadow(0 0 5px rgba(232,201,106,.9)) drop-shadow(0 0 16px rgba(201,162,39,.6)) drop-shadow(0 0 42px rgba(201,162,39,.4))}
+html[data-tema="claro"] .logo-original{filter:drop-shadow(0 0 4px rgba(201,162,39,.55)) drop-shadow(0 0 14px rgba(201,162,39,.35)) drop-shadow(0 0 34px rgba(201,162,39,.22))}
 header .lema{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--dorado);margin-top:6px}
 /* controles: idioma + diseño */
 .controles{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;margin-top:18px}
@@ -133,6 +134,12 @@ h2.titulo{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:32px;
 /* pie */
 footer{background:var(--pie);text-align:center;padding:30px 18px;font-size:12px;letter-spacing:1.5px;color:var(--texto-suave);border-top:1px solid var(--linea)}
 footer .demo-tag{display:inline-block;margin-top:14px;border:1px dashed var(--dorado-suave);color:var(--dorado-suave);font-size:10px;padding:6px 12px;letter-spacing:2px}
+
+.corona{text-align:center;color:var(--dorado);line-height:0;margin-bottom:10px}
+.wa-flotante{position:fixed;right:16px;bottom:16px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;border:2px solid var(--dorado);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.wa-flotante svg{width:30px;height:30px;fill:#fff}
+.mapa{border:1px solid var(--dorado);background:var(--tarjeta);padding:6px;margin:6px 0 26px}
+.mapa iframe{width:100%;height:280px;border:0;display:block}
 @media (prefers-reduced-motion:reduce){*{transition:none !important}}
 </style>
 </head>
@@ -144,7 +151,7 @@ footer .demo-tag{display:inline-block;margin-top:14px;border:1px dashed var(--do
 </div>
 
 <header>
-  <img class="logo-original" src="imgs/logo-original.png" alt="Le Marqués Hair &amp; Beauty — logo original">
+  <img class="logo-original" src="imgs/logo-sin-fondo.webp" alt="Le Marqués Hair &amp; Beauty — logo original">
   <div class="lema" data-es="Hair &amp; Beauty · Tampa, FL" data-en="Hair &amp; Beauty · Tampa, FL">Hair &amp; Beauty · Tampa, FL</div>
   <div class="controles">
     <div class="lang"><button id="btn-es" class="activo" onclick="setLang('es')">ES</button> · <button id="btn-en" onclick="setLang('en')">EN</button></div>
@@ -180,6 +187,7 @@ footer .demo-tag{display:inline-block;margin-top:14px;border:1px dashed var(--do
 
 <section>
   <div class="wrap">
+    <div class="corona"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M3 16.6 1.8 6.9l5.4 3.4L12 4.6l4.8 5.7 5.4-3.4L21 16.6a1.5 1.5 0 0 1-1.5 1.4h-15A1.5 1.5 0 0 1 3 16.6Z"/><rect x="3" y="19" width="18" height="1.8" rx=".9"/></svg></div>
     <div class="kicker" data-es="Nuestros" data-en="Our">Nuestros</div>
     <h2 class="titulo" data-es="Servicios" data-en="Services">Servicios</h2>
     <p class="sub" data-es="Belleza integral para damas y caballeros" data-en="Complete beauty for ladies and gentlemen">Belleza integral para damas y caballeros</p>
@@ -198,6 +206,7 @@ footer .demo-tag{display:inline-block;margin-top:14px;border:1px dashed var(--do
 
 <section class="marques">
   <div class="wrap">
+    <div class="corona"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M3 16.6 1.8 6.9l5.4 3.4L12 4.6l4.8 5.7 5.4-3.4L21 16.6a1.5 1.5 0 0 1-1.5 1.4h-15A1.5 1.5 0 0 1 3 16.6Z"/><rect x="3" y="19" width="18" height="1.8" rx=".9"/></svg></div>
     <div class="kicker" data-es="El fundador" data-en="The founder">El fundador</div>
     <h2 class="titulo" data-es="El Marqués" data-en="El Marqués">El Marqués</h2>
     <p class="sub" data-es="La cara detrás del salón" data-en="The face behind the salon">La cara detrás del salón</p>
@@ -224,6 +233,7 @@ footer .demo-tag{display:inline-block;margin-top:14px;border:1px dashed var(--do
 
 <section>
   <div class="wrap">
+    <div class="corona"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M3 16.6 1.8 6.9l5.4 3.4L12 4.6l4.8 5.7 5.4-3.4L21 16.6a1.5 1.5 0 0 1-1.5 1.4h-15A1.5 1.5 0 0 1 3 16.6Z"/><rect x="3" y="19" width="18" height="1.8" rx=".9"/></svg></div>
     <div class="kicker" data-es="Trabajo real" data-en="Real work">Trabajo real</div>
     <h2 class="titulo" data-es="Resultados" data-en="Results">Resultados</h2>
     <p class="sub" data-es="Fotos reales de nuestro salón" data-en="Real photos from our salon">Fotos reales de nuestro salón</p>
@@ -237,6 +247,7 @@ footer .demo-tag{display:inline-block;margin-top:14px;border:1px dashed var(--do
 
 <section>
   <div class="wrap">
+    <div class="corona"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M3 16.6 1.8 6.9l5.4 3.4L12 4.6l4.8 5.7 5.4-3.4L21 16.6a1.5 1.5 0 0 1-1.5 1.4h-15A1.5 1.5 0 0 1 3 16.6Z"/><rect x="3" y="19" width="18" height="1.8" rx=".9"/></svg></div>
     <div class="kicker" data-es="Lo que dicen" data-en="What they say">Lo que dicen</div>
     <h2 class="titulo" data-es="Nuestras clientas" data-en="Our clients">Nuestras clientas</h2>
     <p class="sub">★★★★★ 5.0 · Booksy</p>
@@ -249,12 +260,14 @@ footer .demo-tag{display:inline-block;margin-top:14px;border:1px dashed var(--do
 
 <section class="visita">
   <div class="wrap">
+    <div class="corona"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M3 16.6 1.8 6.9l5.4 3.4L12 4.6l4.8 5.7 5.4-3.4L21 16.6a1.5 1.5 0 0 1-1.5 1.4h-15A1.5 1.5 0 0 1 3 16.6Z"/><rect x="3" y="19" width="18" height="1.8" rx=".9"/></svg></div>
     <div class="kicker" data-es="Te" data-en="We">Te</div>
     <h2 class="titulo" data-es="Esperamos" data-en="Welcome you">Esperamos</h2>
     <p class="sub"></p>
     <div class="dato"><div class="i">✦</div><div><b data-es="Dirección" data-en="Address">Dirección</b><span>4433 Gunn Hwy, Tampa, FL 33618</span></div></div>
     <div class="dato"><div class="i">✦</div><div><b data-es="Teléfono" data-en="Phone">Teléfono</b><span><a href="tel:+18132972107">(813) 297-2107</a></span></div></div>
     <div class="dato"><div class="i">✦</div><div><b data-es="Horario" data-en="Hours">Horario</b><span data-es="Martes a sábado · 9:30 am – 7:30 pm" data-en="Tuesday to Saturday · 9:30 am – 7:30 pm">Martes a sábado · 9:30 am – 7:30 pm</span><br><span data-es="Domingo y lunes · solo con cita" data-en="Sunday and Monday · by appointment only">Domingo y lunes · solo con cita</span></div></div>
+    <div class="mapa"><iframe title="Mapa: Le Marqués Hair &amp; Beauty, 4433 Gunn Hwy, Tampa, FL 33618" src="https://www.google.com/maps?q=Le%20Marqu%C3%A9s%20Hair%20%26%20Beauty%204433%20Gunn%20Hwy%20Tampa%20FL%2033618&amp;output=embed" loading="lazy"></iframe></div>
     <div class="cta" style="margin-top:8px">
       <a class="btn btn-oro" href="citas.html" data-es="Reservar mi cita" data-en="Book my appointment">Reservar mi cita</a>
       <a class="btn btn-oro-borde" href="https://www.google.com/maps/search/?api=1&amp;query=Le+Marqu%C3%A9s+Hair+%26+Beauty+4433+Gunn+Hwy+Tampa+FL+33618" data-es="Cómo llegar" data-en="Get directions">Cómo llegar</a>
@@ -271,6 +284,7 @@ footer .demo-tag{display:inline-block;margin-top:14px;border:1px dashed var(--do
   <br><span class="demo-tag">DEMO 3 · New Age Professional Services</span>
 </footer>
 
+<a class="wa-flotante" href="https://wa.me/18132972107" target="_blank" rel="noopener" aria-label="WhatsApp de Le Marqués"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
 <script>
 function setLang(l){
   document.querySelectorAll('[data-es]').forEach(function(el){

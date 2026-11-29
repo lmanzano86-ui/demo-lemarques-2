@@ -1,74 +1,97 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-tema="oscuro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Reservar cita — Le Marqués Hair & Beauty</title>
+<title>Reservar cita — Le Marqués Hair &amp; Beauty</title>
+<meta name="description" content="Reserva tu cita en línea en Le Marqués Hair &amp; Beauty, Tampa, FL: elige servicio, profesional, día y hora en menos de un minuto.">
+<script>try{var t=localStorage.getItem('lm-tema');if(t==='claro'||t==='oscuro')document.documentElement.setAttribute('data-tema',t);}catch(e){}</script>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-:root{--negro:#0b0906;--carbon:#151009;--dorado:#c9a227;--dorado-claro:#e8c96a;--marfil:#f4ecda;--gris:#a89e88;--linea:#2c2314}
+:root, html[data-tema="oscuro"]{
+  --fondo:#0b0906; --tarjeta:#151009; --tarjeta2:#1c150b; --sel:#241b0d;
+  --dorado:#c9a227; --dorado-claro:#e8c96a;
+  --texto:#f4ecda; --texto-suave:#a89e88; --linea:#2c2314;
+}
+html[data-tema="claro"]{
+  --fondo:#faf5ea; --tarjeta:#ffffff; --tarjeta2:#f7efdc; --sel:#f5e7c3;
+  --dorado:#a8842a; --dorado-claro:#8a6a1d;
+  --texto:#241b0d; --texto-suave:#6f6450; --linea:#e0d0a4;
+}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Jost',sans-serif;background:var(--negro);color:var(--marfil);line-height:1.7;font-weight:300}
+body{font-family:'Jost',sans-serif;background:var(--fondo);color:var(--texto);line-height:1.7;font-weight:300;transition:background .45s ease,color .45s ease}
 .wrap{max-width:620px;margin:0 auto;padding:0 24px 60px}
 .top{text-align:center;padding:30px 16px 20px}
 .top .script{font-family:'Great Vibes',cursive;font-size:36px;color:var(--dorado-claro)}
-.top h1{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:5px;font-weight:500;margin-top:4px;color:var(--marfil)}
-.top a.atras{color:var(--gris);font-size:13px;text-decoration:none;letter-spacing:1px}
+.script{font-family:'Great Vibes',cursive}
+.top h1{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:5px;font-weight:500;margin-top:4px;color:var(--texto)}
+.top a.atras{color:var(--texto-suave);font-size:13px;text-decoration:none;letter-spacing:1px}
 .pasos{display:flex;justify-content:center;gap:8px;margin:18px 0 26px}
-.paso{width:32px;height:32px;border-radius:50%;border:1px solid var(--dorado);color:var(--dorado-claro);display:flex;align-items:center;justify-content:center;font-size:13px;background:var(--carbon)}
-.paso.activo{background:linear-gradient(135deg,var(--dorado-claro),var(--dorado));border-color:var(--dorado);color:#14100a;font-weight:700}
-.paso.hecho{background:#241b0d;color:var(--dorado-claro)}
-h2{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:500;text-align:center;color:var(--marfil)}
-.sub{text-align:center;color:var(--gris);font-size:14px;margin:4px 0 22px}
-.aviso{background:#1c150b;border:1px dashed var(--dorado);color:var(--dorado-claro);font-size:13px;text-align:center;padding:10px 14px;margin-bottom:18px;letter-spacing:.5px}
-.opcion{background:var(--carbon);border:1px solid var(--linea);padding:18px;margin-bottom:12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.paso{width:32px;height:32px;border-radius:50%;border:1px solid var(--dorado);color:var(--dorado-claro);display:flex;align-items:center;justify-content:center;font-size:13px;background:var(--tarjeta)}
+.paso.activo{background:linear-gradient(135deg,#e8c96a,#c9a227);border-color:var(--dorado);color:#14100a;font-weight:700}
+.paso.hecho{background:var(--sel);color:var(--dorado-claro)}
+h2{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:500;text-align:center;color:var(--texto)}
+.sub{text-align:center;color:var(--texto-suave);font-size:14px;margin:4px 0 22px}
+.aviso{background:var(--tarjeta2);border:1px dashed var(--dorado);color:var(--dorado-claro);font-size:13px;text-align:center;padding:10px 14px;margin-bottom:18px;letter-spacing:.5px}
+.opcion{background:var(--tarjeta);border:1px solid var(--linea);padding:18px;margin-bottom:12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .opcion.sel{border:1.5px solid var(--dorado);box-shadow:0 2px 14px rgba(201,162,39,.25)}
-.opcion .t b{display:block;font-weight:500;font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--marfil)}
-.opcion .t span{font-size:13px;color:var(--gris)}
-.opcion .precio{background:linear-gradient(135deg,var(--dorado-claro),var(--dorado));color:#14100a;font-weight:600;padding:12px 18px;white-space:nowrap;letter-spacing:1px}
+.opcion .t b{display:block;font-weight:500;font-family:'Cormorant Garamond',serif;font-size:19px;color:var(--texto)}
+.opcion .t span{font-size:13px;color:var(--texto-suave)}
+.opcion .precio{background:linear-gradient(135deg,#e8c96a,#c9a227);color:#14100a;font-weight:600;padding:12px 18px;white-space:nowrap;letter-spacing:1px}
 .opcion .precio small{display:block;font-size:10px;font-weight:400;color:#3a2c10;letter-spacing:1px}
 .dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;margin-bottom:16px}
-.dia{min-width:72px;text-align:center;border:1px solid var(--linea);padding:12px 6px;cursor:pointer;background:var(--carbon)}
-.dia b{display:block;font-size:15px;font-family:'Cormorant Garamond',serif;color:var(--marfil)}
-.dia span{font-size:11px;color:var(--gris);letter-spacing:1px}
-.dia.sel{border:1.5px solid var(--dorado);background:#241b0d}
+.dia{min-width:72px;text-align:center;border:1px solid var(--linea);padding:12px 6px;cursor:pointer;background:var(--tarjeta)}
+.dia b{display:block;font-size:15px;font-family:'Cormorant Garamond',serif;color:var(--texto)}
+.dia span{font-size:11px;color:var(--texto-suave);letter-spacing:1px}
+.dia.sel{border:1.5px solid var(--dorado);background:var(--sel)}
 .dia.cerrado{opacity:.35;cursor:not-allowed}
 .horas{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.hora{border:1px solid var(--linea);padding:13px 6px;text-align:center;cursor:pointer;background:var(--carbon);font-size:14px;letter-spacing:1px;color:var(--marfil)}
-.hora.sel{border:1.5px solid var(--dorado);background:linear-gradient(135deg,var(--dorado-claro),var(--dorado));color:#14100a;font-weight:600}
+.hora{border:1px solid var(--linea);padding:13px 6px;text-align:center;cursor:pointer;background:var(--tarjeta);font-size:14px;letter-spacing:1px;color:var(--texto)}
+.hora.sel{border:1.5px solid var(--dorado);background:linear-gradient(135deg,#e8c96a,#c9a227);color:#14100a;font-weight:600}
 .hora.ocupada{opacity:.3;text-decoration:line-through;cursor:not-allowed}
 .campo{margin-bottom:16px}
 .campo label{display:block;font-size:11px;color:var(--dorado-claro);margin-bottom:6px;letter-spacing:3px}
-.campo input,.campo textarea{width:100%;background:var(--carbon);border:1px solid var(--linea);color:var(--marfil);padding:14px;font-size:16px;font-family:'Jost';font-weight:300}
-.resumen{background:var(--carbon);border:1px solid var(--dorado);padding:22px;margin-bottom:18px}
-.resumen .linea{display:flex;justify-content:space-between;padding:7px 0;font-size:15px;border-bottom:1px dotted var(--linea);gap:10px;color:var(--marfil)}
+.campo input,.campo textarea{width:100%;background:var(--tarjeta);border:1px solid var(--linea);color:var(--texto);padding:14px;font-size:16px;font-family:'Jost';font-weight:300}
+.resumen{background:var(--tarjeta);border:1px solid var(--dorado);padding:22px;margin-bottom:18px}
+.resumen .linea{display:flex;justify-content:space-between;padding:7px 0;font-size:15px;border-bottom:1px dotted var(--linea);gap:10px;color:var(--texto)}
 .resumen .linea:last-child{border:none}
 .resumen .total{font-size:21px;color:var(--dorado-claro);font-weight:500;font-family:'Cormorant Garamond',serif}
 .btn{display:block;width:100%;text-align:center;text-decoration:none;letter-spacing:2.5px;padding:17px;font-size:14px;text-transform:uppercase;border:none;cursor:pointer;font-family:'Jost';font-weight:400}
-.btn-negro{background:linear-gradient(135deg,var(--dorado-claro),var(--dorado));color:#14100a;font-weight:500;margin-top:18px}
+.btn-negro{background:linear-gradient(135deg,#e8c96a,#c9a227);color:#14100a;font-weight:500;margin-top:18px}
 .btn-borde{background:transparent;border:1px solid var(--dorado);color:var(--dorado-claro);margin-top:10px}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .ok{text-align:center;padding:30px 10px}
 .ok .big{font-size:52px;color:var(--dorado)}
-.codigo-box{border:1.5px dashed var(--dorado);background:var(--carbon);padding:18px 14px;margin:18px auto;max-width:340px}
+.codigo-box{border:1.5px dashed var(--dorado);background:var(--tarjeta);padding:18px 14px;margin:18px auto;max-width:340px}
 .codigo-box span{display:block;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--dorado-claro);margin-bottom:6px}
-.codigo-box b{font-family:'Cormorant Garamond',serif;font-size:32px;letter-spacing:6px;color:var(--marfil);padding-left:6px}
+.codigo-box b{font-family:'Cormorant Garamond',serif;font-size:32px;letter-spacing:6px;color:var(--texto);padding-left:6px}
 .ok h2{margin:12px 0}
-.ok p{color:var(--gris)}
+.ok p{color:var(--texto-suave)}
 .pantalla{display:none}
 .pantalla.activa{display:block}
 .lang{text-align:center;margin:12px 0;font-size:12px;letter-spacing:3px}
-.lang button{background:none;border:none;color:var(--gris);font-family:'Jost';font-size:12px;letter-spacing:3px;cursor:pointer;padding:4px 8px}
+.lang button{background:none;border:none;color:var(--texto-suave);font-family:'Jost';font-size:12px;letter-spacing:3px;cursor:pointer;padding:4px 8px}
 .lang button.activo{color:var(--dorado-claro);border-bottom:1px solid var(--dorado)}
+.tema{display:flex;align-items:center;justify-content:center;gap:10px;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--texto-suave);margin-top:10px}
+html[data-tema="oscuro"] .etq-oscuro{color:var(--dorado-claro)}
+html[data-tema="claro"] .etq-claro{color:var(--dorado-claro)}
+.switch{position:relative;width:58px;height:30px;border:1px solid var(--dorado);border-radius:999px;background:var(--tarjeta);cursor:pointer;padding:0;flex:none}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#e8c96a,#c9a227);transition:transform .35s ease}
+html[data-tema="claro"] .switch::after{transform:translateX(28px)}
+img{max-width:100%}
+.top img{filter:drop-shadow(0 0 5px rgba(232,201,106,.9)) drop-shadow(0 0 16px rgba(201,162,39,.6)) drop-shadow(0 0 42px rgba(201,162,39,.4))}
+html[data-tema="claro"] .top img{filter:drop-shadow(0 0 4px rgba(201,162,39,.55)) drop-shadow(0 0 14px rgba(201,162,39,.35)) drop-shadow(0 0 34px rgba(201,162,39,.22))}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
     <div class="script" data-es="Reserva tu cita" data-en="Book your appointment">Reserva tu cita</div>
-    <img src="imgs/logo-original.png" alt="Le Marqués" style="width:210px;max-width:70%;margin:6px auto 0">
+    <img src="imgs/logo-sin-fondo.webp" alt="Le Marqués" style="width:210px;max-width:70%;margin:6px auto 0">
+    <h1>LE MARQUÉS · HAIR &amp; BEAUTY</h1>
     <a class="atras" href="index.html" data-es="← Volver a la página" data-en="← Back to the page">← Volver a la página</a>
     <div class="lang"><button id="btn-es" class="activo" onclick="setLang('es')">ES</button> · <button id="btn-en" onclick="setLang('en')">EN</button></div>
+    <div class="tema"><span class="etq-oscuro">Oscuro</span><button class="switch" id="switch-tema" role="switch" aria-checked="false" aria-label="Cambiar entre diseño oscuro y diseño claro" onclick="cambiarTema()"></button><span class="etq-claro">Claro</span></div>
   </div>
   <div class="pasos" id="pasos"></div>
 
@@ -249,6 +272,23 @@ function confirmar(){
 }
 dibujarPasos();renderServicios();renderStaff();renderDias();
 try{var s=localStorage.getItem('lm2-citas-lang');if(s==='en')setLang('en');}catch(e){}
+</script>
+<script>
+function aplicarTema(t){
+  document.documentElement.setAttribute('data-tema', t);
+  var sw = document.getElementById('switch-tema');
+  if (sw) sw.setAttribute('aria-checked', t === 'claro' ? 'true' : 'false');
+  try { localStorage.setItem('lm-tema', t); } catch(e) {}
+}
+function cambiarTema(){
+  var actual = document.documentElement.getAttribute('data-tema') || 'oscuro';
+  aplicarTema(actual === 'oscuro' ? 'claro' : 'oscuro');
+}
+(function(){
+  var t = null;
+  try { t = localStorage.getItem('lm-tema'); } catch(e) {}
+  if (t === 'claro' || t === 'oscuro') aplicarTema(t);
+})();
 </script>
 </body>
 </html>
